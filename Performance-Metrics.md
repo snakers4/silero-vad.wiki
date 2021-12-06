@@ -1,4 +1,4 @@
-### Performance Metrics
+## Silero VADPerformance Metrics
 
 All speed test were run on AMD Ryzen Threadripper 3960X using only 1 thread and batch size equal to 1, 16000 sampling rate: 
 ```

@@ -1,6 +1,6 @@
 ### Performance Metrics
 
-All speed test were run on AMD Ryzen Threadripper 3960X using only 1 thread and batch size equal to 1: 
+All speed test were run on AMD Ryzen Threadripper 3960X using only 1 thread and batch size equal to 1, 16000 sampling rate: 
 ```
 torch.set_num_threads(1) # pytorch
 ```

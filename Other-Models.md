@@ -19,8 +19,6 @@ How to use Number Detector:
 
 [![Open on Torch Hub](https://img.shields.io/badge/Torch-Hub-red?logo=pytorch&style=for-the-badge)](https://pytorch.org/hub/snakers4_silero-vad_number/)
 
-#### JIT example, for more visit TODO collab
-
 ```python
 import torch
 torch.set_num_threads(1)

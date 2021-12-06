@@ -1,5 +1,15 @@
 ## Silero VAD quality metrics
 
+- [General Information](#info)
+    - [Test Dataset](#test-dataset)
+    - [Probability](#probability)
+    - [Threshold](#threshold)
+    - [Method](#method)
+- [Metrics](#metrics)
+    - [VS other](#vs-other-available-solutions)
+    - [VS old Silero VAD](#vs-old-silero-vad)
+    - [Sample rate comparison](#sample-rate-comparison)
+    - [Chunk size comparison](#chunk-size-comparison)
 ### Info
 
 #### Test Dataset

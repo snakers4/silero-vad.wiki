@@ -1,5 +1,5 @@
 - [Dependencies](#dependencies)
-- [Examlples](#examples)
+- [Examples](#examples)
 
 ### Dependencies
 
@@ -7,10 +7,10 @@
 
 We are keeping the colab examples up-to-date, but you can manually manage your dependencies:
 
-- `python` >= 3.7
 - `pytorch` >= 1.9.0
-- `torchaudio` >= 0.9.0 (used only for IO and resampling, can be easily replaced)
-- `soundfile` >= 0.10.3 (used as a default backend for torchaudio, can be replaced)
+- `torchaudio` >= 0.9.0 (used only for examples, IO and resampling, can be omitted in production)
+
+The provided JIT-models can be run with other torch backends as well.
 
 ### Examples
 

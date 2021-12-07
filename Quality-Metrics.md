@@ -55,7 +55,7 @@ WebRTC VAD algorithm is extremely fast and pretty good at separating noise from 
 
 Picovoice VAD is good overall, but we were able to surpass it in quality (eof 2021).
 
-![Vs_competitors](https://user-images.githubusercontent.com/36505480/144837984-0aa571b0-f4a9-42c4-8f30-21905f2d0e5f.png)
+![Vs_competitors_white](https://user-images.githubusercontent.com/36505480/145022464-837f00fd-9d31-4df6-bac9-ecbef60625eb.png)
 
 #### Silero VAD Vs Old Silero VAD
 
@@ -63,12 +63,12 @@ Parameters: `16000 Hz` sampling rate, `100 ms` (1536 samples) for new VAD models
 
 As you can see, there was a huge jump in the model's quality. **Silero Big model** is not publicly available, please contact us if you are interested in it.
 
-![Vs_old](https://user-images.githubusercontent.com/36505480/144838172-cd0c5a8d-b338-468a-a2b1-2b3ad4aefe27.png)
+![Vs_old](https://user-images.githubusercontent.com/36505480/145022480-4cc4b105-495b-451e-92cf-9f1f21e41afd.png)
 
 #### Sample Rate Comparison
 
-![Diff_sr](https://user-images.githubusercontent.com/36505480/144838253-ba348f5f-051b-41ff-86b1-783d626a9edc.png)
+![Diff_sr](https://user-images.githubusercontent.com/36505480/145022417-f2826112-19f1-4480-8442-ea3471239cda.png)
 
 #### Chunk Size Comparison
 
-![Diff_chunk_size](https://user-images.githubusercontent.com/36505480/144838279-cabbfcaa-f028-46f2-8410-4c229bf2a10d.png)
+![Diff_chunk_size](https://user-images.githubusercontent.com/36505480/145022514-bec82516-da9e-493b-8c04-ff092f0fd01c.png)

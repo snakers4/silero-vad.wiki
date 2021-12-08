@@ -93,7 +93,7 @@ window_size_samples = 1536
 for i in range(0, len(wav), window_size_samples):
     speech_prob = model(wav[i: i+ window_size_samples], SAMPLE_RATE).item()
     speech_probs.append(speech_prob)
-
+model.reset_states()
 pprint(speech_probs[:100])
 
 ```

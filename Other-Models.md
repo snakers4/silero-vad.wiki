@@ -17,8 +17,6 @@ How to use Number Detector:
 <details>
 <summary>JIT example</summary>
 
-[![Open on Torch Hub](https://img.shields.io/badge/Torch-Hub-red?logo=pytorch&style=for-the-badge)](https://pytorch.org/hub/snakers4_silero-vad_number/)
-
 ```python
 import torch
 torch.set_num_threads(1)
@@ -30,7 +28,7 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
 
 (get_number_ts,
  _, read_audio,
- _, _) = utils
+ _, _, _) = utils
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 
@@ -57,7 +55,8 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
 
 (get_number_ts,
  _, read_audio,
- _, _) = utils
+ _, _, donwload_onnx_model) = utils
+donwload_onnx_model('number_detector')
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 
@@ -71,10 +70,10 @@ def validate_onnx(model, inputs):
         outs = [torch.Tensor(x) for x in outs]
     return outs
 
-model = init_onnx_model(f'{files_dir}/number_detector.onnx')
+model = init_onnx_model('number_detector.onnx')
 wav = read_audio(f'{files_dir}/en_num.wav')
 
-# get speech timestamps from full audio file
+# get number timestamps from full audio file
 number_timestamps = get_number_ts(wav, model, run_function=validate_onnx)
 pprint(number_timestamps)
 ```
@@ -92,8 +91,6 @@ pprint(number_timestamps)
 <summary>JIT example</summary>
 
 
-[![Open on Torch Hub](https://img.shields.io/badge/Torch-Hub-red?logo=pytorch&style=for-the-badge)](https://pytorch.org/hub/snakers4_silero-vad_language/)
-
 ```python
 import torch
 torch.set_num_threads(1)
@@ -103,7 +100,7 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
                               model='silero_lang_detector',
                               force_reload=True)
 
-get_language, read_audio = utils
+get_language, read_audio, _ = utils
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 
@@ -127,9 +124,11 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
                               model='silero_lang_detector',
                               force_reload=True)
                               
-get_language, read_audio = utils
+get_language, read_audio, donwload_onnx_model = utils
+donwload_onnx_model('number_detector')
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
+
 
 def init_onnx_model(model_path: str):
     return onnxruntime.InferenceSession(model_path)
@@ -141,7 +140,7 @@ def validate_onnx(model, inputs):
         outs = [torch.Tensor(x) for x in outs]
     return outs
     
-model = init_onnx_model(f'{files_dir}/number_detector.onnx')
+model = init_onnx_model('number_detector.onnx')
 wav = read_audio(f'{files_dir}/de.wav')
 
 language = get_language(wav, model, run_function=validate_onnx)
@@ -159,7 +158,6 @@ print(language)
 <details>
 <summary>JIT example</summary>
 
-[![Open on Torch Hub](https://img.shields.io/badge/Torch-Hub-red?logo=pytorch&style=for-the-badge)](https://pytorch.org/hub/snakers4_silero-vad_language/)
 
 ```python
 import torch
@@ -171,7 +169,7 @@ model, lang_dict, lang_group_dict,  utils = torch.hub.load(
                               model='silero_lang_detector_95',
                               force_reload=True)
 
-get_language_and_group, read_audio = utils
+get_language_and_group, read_audio, _ = utils
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 
@@ -200,7 +198,8 @@ model, lang_dict, lang_group_dict,  utils = torch.hub.load(
                               model='silero_lang_detector_95',
                               force_reload=True)
                               
-get_language_and_group, read_audio = utils
+get_language_and_group, read_audio, donwload_onnx_model = utils
+donwload_onnx_model('lang_classifier_95')
 
 files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 
@@ -214,7 +213,7 @@ def validate_onnx(model, inputs):
         outs = [torch.Tensor(x) for x in outs]
     return outs
     
-model = init_onnx_model(f'{files_dir}/lang_classifier_95.onnx')
+model = init_onnx_model('lang_classifier_95.onnx')
 wav = read_audio(f'{files_dir}/de.wav')
 
 languages, language_groups = get_language_and_group(wav, model, lang_dict, lang_group_dict, top_n=2, run_function=validate_onnx)

@@ -23,8 +23,6 @@ The provided JIT-models can be run with other torch backends as well.
 
 ```python
 SAMPLE_RATE = 16000
-
-import glob
 import torch
 torch.set_num_threads(1)
 

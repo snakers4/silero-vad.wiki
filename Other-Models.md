@@ -15,68 +15,57 @@ How to use Number Detector:
 - Audio is split into frames in a certain way, so, having a per-frame output, we can reconstruct the time boundaries for numbers with an accuracy of about 0.2s.
 
 <details>
-<summary>JIT example</summary>
+<summary>example</summary>
 
 ```python
+#@title Install and Import Dependencies
+
+# this assumes that you have a relevant version of PyTorch installed
+!pip install -q torchaudio
+
+SAMPLING_RATE = 16000
+
 import torch
 torch.set_num_threads(1)
-from pprint import pprint
 
+from IPython.display import Audio
+from pprint import pprint
+# download example
+torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en_num.wav', 'en_number_example.wav')
+
+USE_ONNX = True # change this to True if you want to test onnx model
+if USE_ONNX:
+    !pip install -q onnxruntime
+  
 model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
                               model='silero_number_detector',
-                              force_reload=True)
-
+                              force_reload=True,
+                              onnx=USE_ONNX)
 (get_number_ts,
- _, read_audio,
- _, _, _) = utils
+ save_audio,
+ read_audio,
+ collect_chunks,
+ drop_chunks) = utils
 
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-wav = read_audio(f'{files_dir}/en_num.wav')
-# full audio
+wav = read_audio('en_number_example.wav', sampling_rate=SAMPLING_RATE)
 # get number timestamps from full audio file
 number_timestamps = get_number_ts(wav, model)
-
 pprint(number_timestamps)
-```
-</details>
 
-<details>
-<summary>ONNX example</summary>
+# convert ms in timestamps to samples
+for timestamp in number_timestamps:
+    timestamp['start'] = int(timestamp['start'] * SAMPLING_RATE / 1000)
+    timestamp['end'] = int(timestamp['end'] * SAMPLING_RATE / 1000)
 
-```python
-import torch
-import onnxruntime
-from pprint import pprint
+# merge all number chunks to one audio
+save_audio('only_numbers.wav',
+           collect_chunks(number_timestamps, wav), SAMPLING_RATE) 
+Audio('only_numbers.wav')
 
-model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
-                              model='silero_number_detector',
-                              force_reload=True)
-
-(get_number_ts,
- _, read_audio,
- _, _, donwload_onnx_model) = utils
-donwload_onnx_model('number_detector')
-
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-def init_onnx_model(model_path: str):
-    return onnxruntime.InferenceSession(model_path)
-
-def validate_onnx(model, inputs):
-    with torch.no_grad():
-        ort_inputs = {'input': inputs.cpu().numpy()}
-        outs = model.run(None, ort_inputs)
-        outs = [torch.Tensor(x) for x in outs]
-    return outs
-
-model = init_onnx_model('number_detector.onnx')
-wav = read_audio(f'{files_dir}/en_num.wav')
-
-# get number timestamps from full audio file
-number_timestamps = get_number_ts(wav, model, run_function=validate_onnx)
-pprint(number_timestamps)
-```
+# drop all number chunks from audio
+save_audio('no_numbers.wav',
+           drop_chunks(number_timestamps, wav), SAMPLING_RATE) 
+Audio('no_numbers.wav')
 
 </details>
 

@@ -33,7 +33,7 @@ from pprint import pprint
 # download example
 torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en_num.wav', 'en_number_example.wav')
 
-USE_ONNX = True # change this to True if you want to test onnx model
+USE_ONNX = False # change this to True if you want to test onnx model
 if USE_ONNX:
     !pip install -q onnxruntime
   
@@ -97,7 +97,7 @@ from pprint import pprint
 # download example
 torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en_example.wav')
 
-USE_ONNX = True # change this to True if you want to test onnx model
+USE_ONNX = False # change this to True if you want to test onnx model
 if USE_ONNX:
     !pip install -q onnxruntime
   
@@ -142,7 +142,7 @@ from pprint import pprint
 # download example
 torch.hub.download_url_to_file('https://models.silero.ai/vad_models/de.wav', 'de_example.wav')
 
-USE_ONNX = True # change this to True if you want to test onnx model
+USE_ONNX = False # change this to True if you want to test onnx model
 if USE_ONNX:
     !pip install -q onnxruntime
   
@@ -153,7 +153,7 @@ model, lang_dict, lang_group_dict,  utils = torch.hub.load(repo_or_dir='snakers4
 
 get_language_and_group, read_audio = utils
 
-wav = read_audio('de.wav', sampling_rate=SAMPLING_RATE)
+wav = read_audio('de_example.wav', sampling_rate=SAMPLING_RATE)
 languages, language_groups = get_language_and_group(wav, model, lang_dict, lang_group_dict, top_n=2)
 
 for i in languages:

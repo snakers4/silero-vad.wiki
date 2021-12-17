@@ -22,24 +22,35 @@ The provided JIT-models can be run with other torch backends as well.
 <summary>Imports</summary>
 
 ```python
-SAMPLE_RATE = 16000
+#@title Install and Import Dependencies
+
+# this assumes that you have a relevant version of PyTorch installed
+!pip install -q torchaudio
+
+SAMPLING_RATE = 16000
+
 import torch
 torch.set_num_threads(1)
 
 from IPython.display import Audio
 from pprint import pprint
+# download example
+torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en_example.wav')
 
+USE_ONNX = True # change this to True if you want to test onnx model
+if USE_ONNX:
+    !pip install -q onnxruntime
+  
 model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
                               model='silero_vad',
-                              force_reload=True)
+                              force_reload=True,
+                              onnx=USE_ONNX)
 
 (get_speech_timestamps,
  save_audio,
  read_audio,
  VADIterator,
  collect_chunks) = utils
-
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 ```
 
 </details>
@@ -49,9 +60,9 @@ files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
 <summary>Speech timestapms from full audio</summary>
 
 ```python
-wav = read_audio(f'{files_dir}/en.wav', sampling_rate=SAMPLE_RATE)
+wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 # get speech timestamps from full audio file
-speech_timestamps = get_speech_timestamps(wav, model, sampling_rate=SAMPLE_RATE)
+speech_timestamps = get_speech_timestamps(wav, model, sampling_rate=SAMPLING_RATE)
 pprint(speech_timestamps)
 ```
 
@@ -59,9 +70,8 @@ pprint(speech_timestamps)
 
 # merge all speech chunks to one audio
 save_audio('only_speech.wav',
-           collect_chunks(speech_timestamps, wav), sampling_rate=16000) 
-Audio('only_speech.wav')
-```
+           collect_chunks(speech_timestamps, wav), sampling_rate=SAMPLING_RATE) 
+Audio('only_speech.wav')```
 
 
 </details>
@@ -72,8 +82,8 @@ Audio('only_speech.wav')
 ```python
 ## using VADIterator class
 
-vad_iterator = VADiterator(double_model)
-wav = read_audio((f'{files_dir}/en.wav', sampling_rate=SAMPLE_RATE)
+vad_iterator = VADIterator(model)
+wav = read_audio(f'en_example.wav', sampling_rate=SAMPLING_RATE)
 
 window_size_samples = 1536 # number of samples in a single audio chunk
 for i in range(0, len(wav), window_size_samples):
@@ -85,14 +95,14 @@ vad_iterator.reset_states() # reset model states after each audio
 ```python
 ## just probabilities
 
-wav = read_audio((f'{files_dir}/en.wav', sampling_rate=SAMPLE_RATE)
+wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 speech_probs = []
 window_size_samples = 1536
 for i in range(0, len(wav), window_size_samples):
-    speech_prob = model(wav[i: i+ window_size_samples], SAMPLE_RATE).item()
+    speech_prob = model(wav[i: i+ window_size_samples], SAMPLING_RATE).item()
     speech_probs.append(speech_prob)
-model.reset_states()
-pprint(speech_probs[:100])
+vad_iterator.reset_states() # reset model states after each audio
 
+print(speech_probs[:10]) # first 10 chunks predicts
 ```
 </details>

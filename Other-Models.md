@@ -66,6 +66,7 @@ Audio('only_numbers.wav')
 save_audio('no_numbers.wav',
            drop_chunks(number_timestamps, wav), SAMPLING_RATE) 
 Audio('no_numbers.wav')
+```
 
 </details>
 
@@ -77,66 +78,43 @@ Audio('no_numbers.wav')
 - [95 languages version](#language-classifier-95)
 
 <details>
-<summary>JIT example</summary>
+<summary>example</summary>
 
 
 ```python
+#@title Install and Import Dependencies
+
+# this assumes that you have a relevant version of PyTorch installed
+!pip install -q torchaudio
+
+SAMPLING_RATE = 16000
+
 import torch
 torch.set_num_threads(1)
-from pprint import pprint
 
+from IPython.display import Audio
+from pprint import pprint
+# download example
+torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en_example.wav')
+
+USE_ONNX = True # change this to True if you want to test onnx model
+if USE_ONNX:
+    !pip install -q onnxruntime
+  
 model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
                               model='silero_lang_detector',
-                              force_reload=True)
+                              force_reload=True,
+                              onnx=USE_ONNX)
 
-get_language, read_audio, _ = utils
+get_language, read_audio = utils
 
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-wav = read_audio(f'{files_dir}/de.wav')
-language = get_language(wav, model)
-
-pprint(language)
+wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
+lang = get_language(wav, model)
+print(lang)
 ```
 
 </details>
 
-<details>
-<summary>ONNX example</summary>
-
-```python
-import torch
-import onnxruntime
-from pprint import pprint
-
-model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
-                              model='silero_lang_detector',
-                              force_reload=True)
-                              
-get_language, read_audio, donwload_onnx_model = utils
-donwload_onnx_model('number_detector')
-
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-
-def init_onnx_model(model_path: str):
-    return onnxruntime.InferenceSession(model_path)
-
-def validate_onnx(model, inputs):
-    with torch.no_grad():
-        ort_inputs = {'input': inputs.cpu().numpy()}
-        outs = model.run(None, ort_inputs)
-        outs = [torch.Tensor(x) for x in outs]
-    return outs
-    
-model = init_onnx_model('number_detector.onnx')
-wav = read_audio(f'{files_dir}/de.wav')
-
-language = get_language(wav, model, run_function=validate_onnx)
-print(language)
-```
-
-</details>
 
 ### Language Classifier 95
 
@@ -145,24 +123,37 @@ print(language)
 - Arbitrary audio length can be used, although network was trained using audio shorter than 20 seconds
 
 <details>
-<summary>JIT example</summary>
+<summary>example</summary>
 
 
 ```python
+#@title Install and Import Dependencies
+
+# this assumes that you have a relevant version of PyTorch installed
+!pip install -q torchaudio
+
+SAMPLING_RATE = 16000
+
 import torch
 torch.set_num_threads(1)
+
+from IPython.display import Audio
 from pprint import pprint
+# download example
+torch.hub.download_url_to_file('https://models.silero.ai/vad_models/de.wav', 'de_example.wav')
 
-model, lang_dict, lang_group_dict,  utils = torch.hub.load(
-                              repo_or_dir='snakers4/silero-vad',
-                              model='silero_lang_detector_95',
-                              force_reload=True)
+USE_ONNX = True # change this to True if you want to test onnx model
+if USE_ONNX:
+    !pip install -q onnxruntime
+  
+model, lang_dict, lang_group_dict,  utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
+                                                           model='silero_lang_detector_95',
+                                                           force_reload=True,
+                                                           onnx=USE_ONNX)
 
-get_language_and_group, read_audio, _ = utils
+get_language_and_group, read_audio = utils
 
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-wav = read_audio(f'{files_dir}/de.wav')
+wav = read_audio('de.wav', sampling_rate=SAMPLING_RATE)
 languages, language_groups = get_language_and_group(wav, model, lang_dict, lang_group_dict, top_n=2)
 
 for i in languages:
@@ -170,49 +161,6 @@ for i in languages:
 
 for i in language_groups:
   pprint(f'Language group: {i[0]} with prob {i[-1]}')
-```
-
-</details>
-
-<details>
-<summary>ONNX example</summary>
-
-```python
-import torch
-import onnxruntime
-from pprint import pprint
-
-model, lang_dict, lang_group_dict,  utils = torch.hub.load(
-                              repo_or_dir='snakers4/silero-vad',
-                              model='silero_lang_detector_95',
-                              force_reload=True)
-                              
-get_language_and_group, read_audio, donwload_onnx_model = utils
-donwload_onnx_model('lang_classifier_95')
-
-files_dir = torch.hub.get_dir() + '/snakers4_silero-vad_master/files'
-
-def init_onnx_model(model_path: str):
-    return onnxruntime.InferenceSession(model_path)
-
-def validate_onnx(model, inputs):
-    with torch.no_grad():
-        ort_inputs = {'input': inputs.cpu().numpy()}
-        outs = model.run(None, ort_inputs)
-        outs = [torch.Tensor(x) for x in outs]
-    return outs
-    
-model = init_onnx_model('lang_classifier_95.onnx')
-wav = read_audio(f'{files_dir}/de.wav')
-
-languages, language_groups = get_language_and_group(wav, model, lang_dict, lang_group_dict, top_n=2, run_function=validate_onnx)
-
-for i in languages:
-  pprint(f'Language: {i[0]} with prob {i[-1]}')
-
-for i in language_groups:
-  pprint(f'Language group: {i[0]} with prob {i[-1]}')
-
 ```
 
 </details>

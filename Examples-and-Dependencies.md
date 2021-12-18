@@ -37,7 +37,7 @@ from pprint import pprint
 # download example
 torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en_example.wav')
 
-USE_ONNX = True # change this to True if you want to test onnx model
+USE_ONNX = False # change this to True if you want to test onnx model
 if USE_ONNX:
     !pip install -q onnxruntime
   

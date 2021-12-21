@@ -20,3 +20,12 @@
 - #### How to tune the hyper parameters?
 
     Though for majority of use cases no tuning is necessary by design, a good start would be to plot probabilities, select the `threshold`, `min_speech_duration_ms`, `window_size_samples` and `min_silence_duration_ms`. See thus [discussion](https://github.com/snakers4/silero-vad/discussions/141) and docstrings for examples.
+
+- #### Which sampling rate and chunk size to choose from?
+    
+     [This](https://github.com/snakers4/silero-vad/wiki/Quality-Metrics) should give you some idea. Also please see the docstring for some base values. typically anything higher than 16 kHz is not required for speech. The model most likely will have problems with extremely long chunks.
+
+- #### Do models keep state, should chunks be sent sequentially?
+
+     Yes. Though the models were designed for streaming, they can also be used to process long audios. Please see the provided utils, the `jit` model for example has method `model.reset_states()`.
+

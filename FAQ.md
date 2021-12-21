@@ -29,3 +29,11 @@
 
      Yes. Though the models were designed for streaming, they can also be used to process long audios. Please see the provided utils, the `jit` model for example has method `model.reset_states()`.
 
+- #### Tensorflow or Tensorflow Lite
+
+     [Link](https://github.com/snakers4/silero-vad/discussions/47).
+
+- #### Papers, datasets, training code, etc
+    
+     As of this moment, we have not published any of those for lack of time and motivation. For citations and further reading please see links in the README.
+     

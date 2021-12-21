@@ -36,4 +36,19 @@
 - #### Papers, datasets, training code, etc
     
      As of this moment, we have not published any of those for lack of time and motivation. For citations and further reading please see links in the README.
-     
+
+- #### Why is JIT model so "large"?
+
+     The JIT model actually contains two separate models in one package, one for 8 kHz, one for 16 kHz. Yes, we tried all of the sensible model sharing variants and arrived at this one after a lot of experiments.
+
+- #### Why are JIT and ONNX model not quantized?
+
+     ONNX supports out-of-the-box [quantization](https://t.me/snakers4/2818), you can just try it. As for JIT - there always were some problems in running the quantized models on ARM / mobile, so we decided to drop quantization support until the ecosystems mature a bit.
+
+- #### Why 8 and 16 kHz?
+
+      8 kHz is standard phone quality, while 16 kHz is usually used for ASR purposes. Theoretically, voice has very few frequencies that cannot be covered by 16 kHz audio, though for TTS 24 kHz or 48 kHz audio still sounds better. 32 kHz and 48 kHz can be easily downsampled to 16 kHz by averaging or omitting some samples.
+
+- #### Why is ONNX model faster? Can your VAD be as fast as WebRTC?
+
+       This is due to ONNX runtime itself. We noticed too that for small input tensors for small models there is a visible speed boost, i.e. 30 - 60%. Our JIT models do not contain modules that can be easily "merged together" (like `ConvBnRelu` for example), so this is kind of unavoidable. As for WebRTC speed, the ONNX model is already at least the same order of magnitude (< 1 ms per chunk), albeit still slower.

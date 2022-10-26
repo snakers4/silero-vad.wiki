@@ -15,7 +15,8 @@
 | `v2.4`  | 2021-07-09 | Add 116 languages classifier and group classifier |
 | `v2.4`  | 2021-07-09 | Deleted 116 language classifier, added 95 language classifier instead (get rid of lowspoken languages for quality improvement) |
 | `v3.0`  | 2021-12-06 | Deleted old VAD models, added new VAD model |
-| `v3.1`  | 2021-12-17 | Added ONNX Silero VAD model (16000 Hz only)
+| `v3.1`  | 2021-12-17 | Added ONNX Silero VAD model (16000 Hz only) |
+| `v4.0`  | 2021-12-17 | Added v4 JIT and ONNX models. ONNX model now supports batching and both (16k and 8k) sampling rates
 
 ## Available models
 

@@ -9,10 +9,9 @@ torch.set_num_threads(1) # pytorch
 >**RTS** - seconds of audio processed per second, real time speed, or inverse RTF
 
 
-| Audio chunk duration, ms (samples) | JIT model time, ms | RTS |
-| :--------------------------------: | :--------------------: | :--:|
-|             **30 (512)**           |           1.1          |  27 |
-|             **60 (1024)**          |           1.1          |  54 |
-|             **100 (1536)**         |           1.2          |  83 |
+| Audio chunk duration, ms (samples) | Model time, ns | RTS | Model type |
+| :--------------------------------: | :--------------------: | :--:| :--:|
+|             **30 (512)**           |           830          |  36 | JIT |
+|             **30 (512)**          |           190          |  158 | ONNX |
 
 This represents the most common use case, but with batch size > 1 metrics can be even more impressive.

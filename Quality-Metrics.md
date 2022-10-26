@@ -33,10 +33,10 @@
 
 | Model                   | AVA  | LibryParty | Streaming |
 |-------------------------|------|------------|-----------|
-| Silero v3 (current) 16k | 0.9  | 0.99       |:heavy_check_mark:|
-| Silero v3 (current) 8k  | 0.89 | 0.97       |:heavy_check_mark:|
-| Silero v2 16k           | 0.87 | 0.93       |:heavy_check_mark:|
-| Silero v2 8k            | 0.85 | 0.94       |:heavy_check_mark:|
+| Silero v4 (current) 16k | 0.9  | 0.99       |:heavy_check_mark:|
+| Silero v4 (current) 8k  | 0.89 | 0.97       |:heavy_check_mark:|
+| Silero v3 16k           | 0.87 | 0.93       |:heavy_check_mark:|
+| Silero v3 8k            | 0.85 | 0.94       |:heavy_check_mark:|
 | SpeechBrain             | 0.85 | 0.99       |:x:|
 | WebRTC                  | 0.66 | 0.81       |:heavy_check_mark:|
 | Picovoice               | 0.88 | 0.97       |:heavy_check_mark:|
@@ -57,7 +57,7 @@ Parameters: `16000 Hz` sampling rate, `30 ms` (512 samples).
 
 As you can see, there was a huge jump in the model's quality.
 
-![Vs_old](https://user-images.githubusercontent.com/36505480/198053645-fccb6a42-c788-42ec-9144-fab9a9d3865a.png)
+![Vs_old](https://user-images.githubusercontent.com/36505480/198065998-cb8dbcad-9d04-48f5-94d8-d5a5a1bb6c40.png)
 
 #### Sample Rate Comparison
 

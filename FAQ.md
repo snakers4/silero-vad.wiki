@@ -13,7 +13,7 @@
 
 - #### Are sampling rates other than 8000 Hz and 16000 Hz supported?
 
-    JIT model supports both `8000` and `16000` Hz, ONNX model supports `16000` Hz only. Although other values are not directly supported, multiples of `16000` (e.g. `32000` or `48000`) are cast to `16000` inside of the JIT model! 
+    Our models support both `8000` and `16000` Hz. Although other values are not directly supported, multiples of `16000` (e.g. `32000` or `48000`) are cast to `16000` inside of the JIT model! 
 
     ![image](https://user-images.githubusercontent.com/36505480/146921845-ff5a60d8-257a-4aa5-9b6a-bfb510891162.png)
 

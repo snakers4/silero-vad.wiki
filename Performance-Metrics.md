@@ -14,6 +14,6 @@ session.inter_op_num_threads = 1 # ONNX
 | Audio chunk duration, ms (samples) | Model time, ns | RTS | Model type |
 | :--------------------------------: | :--------------------: | :--:| :--:|
 |             **30 (512)**           |           830          |  36 | JIT |
-|             **30 (512)**          |           190          |  158 | ONNX |
+|             **30 (512)**          |           160          |  158 | ONNX |
 
 This represents the most common use case, but with batch size > 1 metrics can be even more impressive.

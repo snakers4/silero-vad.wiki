@@ -98,7 +98,7 @@ vad_iterator.reset_states() # reset model states after each audio
 
 wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 speech_probs = []
-window_size_samples = 1536
+window_size_samples = 512 # use 256 for 8000 Hz model
 for i in range(0, len(wav), window_size_samples):
     speech_prob = model(wav[i: i+ window_size_samples], SAMPLING_RATE).item()
     speech_probs.append(speech_prob)

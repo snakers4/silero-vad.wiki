@@ -7,7 +7,7 @@
 
 We are keeping the colab examples up-to-date, but you can manually manage your dependencies:
 
-- `pytorch` >= 1.9.0
+- `pytorch` >= 1.12.0
 - `torchaudio` >= 0.9.0 (used only for examples, IO and resampling, can be omitted in production)
 
 The provided JIT-models can be run with other torch backends as well.

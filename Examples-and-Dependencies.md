@@ -86,7 +86,7 @@ Audio('only_speech.wav')
 vad_iterator = VADIterator(model)
 wav = read_audio(f'en_example.wav', sampling_rate=SAMPLING_RATE)
 
-window_size_samples = 1536 # number of samples in a single audio chunk
+window_size_samples = 512 # number of samples in a single audio chunk
 for i in range(0, len(wav), window_size_samples):
     speech_dict = vad_iterator(wav[i: i+ window_size_samples], return_seconds=True)
     if speech_dict:
@@ -100,9 +100,12 @@ wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 speech_probs = []
 window_size_samples = 512 # use 256 for 8000 Hz model
 for i in range(0, len(wav), window_size_samples):
-    speech_prob = model(wav[i: i+ window_size_samples], SAMPLING_RATE).item()
+    chunk = wav[i: i+window_size_samples]
+    if len(chunk) < window_size_samples:
+        break
+    speech_prob = model(chunk, SAMPLING_RATE).item()
     speech_probs.append(speech_prob)
-vad_iterator.reset_states() # reset model states after each audio
+model.reset_states() # reset model states after each audio
 
 print(speech_probs[:10]) # first 10 chunks predicts
 ```

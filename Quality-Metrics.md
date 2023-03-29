@@ -39,7 +39,7 @@
 | Silero v3 8k            | 0.85 | 0.94       |:heavy_check_mark:|
 | SpeechBrain             | 0.85 | 0.99       |:x:|
 | WebRTC                  | 0.66 | 0.81       |:heavy_check_mark:|
-| Picovoice               | 0.88 | 0.97       |:heavy_check_mark:|
+| Unnamed commercial VAD  | 0.88 | 0.97       |:heavy_check_mark:|
 
 #### Silero VAD vs Other Available Solutions
 

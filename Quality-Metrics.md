@@ -49,7 +49,7 @@ WebRTC VAD algorithm is extremely fast and pretty good at separating noise from 
 
 Picovoice VAD is good overall, but we were able to surpass it in quality (eof 2022).
 
-![Vs_competitors](https://user-images.githubusercontent.com/36505480/198051819-60bb084c-a71e-449a-93fc-fbc936b97f4d.png)
+![198051819-60bb084c-a71e-449a-93fc-fbc936b97f4d](https://user-images.githubusercontent.com/12515440/228640066-20391c8b-d745-4ef5-a771-a0ad2561cf26.png)
 
 #### Silero VAD Vs Old Silero VAD
 

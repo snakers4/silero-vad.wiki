@@ -1,3 +1,5 @@
+DEPRECATED
+
 ## Other models besides VAD
 
 - [Number Detector](#number-detector)

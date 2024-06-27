@@ -19,7 +19,7 @@
 
 - #### How to tune the hyper parameters?
 
-    Though for majority of use cases no tuning is necessary by design, a good start would be to plot probabilities, select the `threshold`, `min_speech_duration_ms`, `window_size_samples` and `min_silence_duration_ms`. See thus [discussion](https://github.com/snakers4/silero-vad/discussions/141) and docstrings for examples.
+    Though for majority of use cases no tuning is necessary by design, a good start would be to plot probabilities, select the `threshold`, `min_speech_duration_ms` and `min_silence_duration_ms`. See thus [discussion](https://github.com/snakers4/silero-vad/discussions/141) and docstrings for examples.
 
 - #### Which sampling rate and chunk size to choose from?
     

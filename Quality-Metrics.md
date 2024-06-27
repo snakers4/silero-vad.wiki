@@ -59,7 +59,7 @@
 
 > We use two methods of calculating accuracy depending on whether both class labels are present in the dataset or only one:
 > - If **both** class labels are present, accuracy is calculated over 31.25 millisecond audio chunks (like ROC-AUC score)
-> - If **only one** class label is present (**ESC-50** and **Private noise** datasets), then the accuracy is calculated over the entire audio, i.e if the vad alghorythm predicts at least 100 milliseconds of speech in a row, then the entire audio is marked as speech.
+> - If **only one** class label is present (**ESC-50** and **Private noise** datasets), then the accuracy is calculated over the entire audio, i.e if the vad alghorithm predicts at least 100 milliseconds of speech in a row, then the entire audio is marked as speech.
 
 **Speech datasets - 31.25 ms chunk accuracy**
 | Model  | AliMeeting test | Earnings 21 | MSDWild | AISHELL-4 test | VoxConverse test | Libriparty test | Private speech | Multi-Domain Validation |

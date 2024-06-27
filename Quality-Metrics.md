@@ -7,7 +7,6 @@
 - [Metrics](#metrics)
     - [VS other](#vs-other-available-solutions)
     - [VS old Silero VAD](#vs-old-silero-vad)
-    - [Sample rate comparison](#sample-rate-comparison)
 ### Info
 
 #### Test Datasets

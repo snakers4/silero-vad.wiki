@@ -5,8 +5,8 @@
     - [Probability](#probability)
     - [Threshold](#threshold)
 - [Metrics](#metrics)
-    - [VS other](#vs-other-available-solutions)
-    - [VS old Silero VAD](#vs-old-silero-vad)
+    - [VS other](#Silero VAD vs Other Available Solutions)
+    - [VS old Silero VAD](#Silero VAD Vs Old Silero VAD)
 ### Info
 
 #### Test Datasets

@@ -78,13 +78,13 @@ Audio('only_speech.wav')
 </details>
 
 <details>
-<summary>Full audio inference</summary>
+<summary>Entire audio inference</summary>
 
 ```python
 wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 # audio is being splitted into 31.25 ms long pieces
 # so output length equals ceil(input_length * 31.25 / SAMPLING_RATE)
-predicts = model.audio_forward(audio, sr=SAMPLING_RATE)
+predicts = model.audio_forward(wav, sr=SAMPLING_RATE)
 ```
 </details>
 

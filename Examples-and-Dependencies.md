@@ -78,15 +78,26 @@ Audio('only_speech.wav')
 </details>
 
 <details>
+<summary>Full audio inference</summary>
+
+```python
+wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
+# audio is being splitted into 31.25 ms long pieces
+# so output length equals ceil(input_length * 31.25 / SAMPLING_RATE)
+predicts = model.audio_forward(audio, sr=SAMPLING_RATE)
+```
+</details>
+
+<details>
 <summary>Stream imitation example</summary>
 
 ```python
 ## using VADIterator class
 
-vad_iterator = VADIterator(model)
+vad_iterator = VADIterator(model, sampling_rate=SAMPLING_RATE)
 wav = read_audio(f'en_example.wav', sampling_rate=SAMPLING_RATE)
 
-window_size_samples = 512 # number of samples in a single audio chunk
+window_size_samples = 512 if SAMPLING_RATE == 16000 else 256
 for i in range(0, len(wav), window_size_samples):
     speech_dict = vad_iterator(wav[i: i+ window_size_samples], return_seconds=True)
     if speech_dict:
@@ -98,7 +109,7 @@ vad_iterator.reset_states() # reset model states after each audio
 
 wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
 speech_probs = []
-window_size_samples = 512 # use 256 for 8000 Hz model
+window_size_samples = 512 if SAMPLING_RATE == 16000 else 256
 for i in range(0, len(wav), window_size_samples):
     chunk = wav[i: i+window_size_samples]
     if len(chunk) < window_size_samples:

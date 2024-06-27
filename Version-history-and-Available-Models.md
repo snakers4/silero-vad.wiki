@@ -18,6 +18,7 @@
 | `v3.1`  | 2021-12-17 | Added ONNX Silero VAD model (16000 Hz only) |
 | `v4.0`  | 2022-10-26 | Added v4 JIT and ONNX models. ONNX model now supports batching and both (16k and 8k) sampling rates |
 | `v4.0`  | 2023-04-27 | Deprecated the number and language detector models |
+| `v5.0`  | 2024-06-27 | Added v5 JIT and ONNX models |
 
 ## Available models
 
@@ -25,7 +26,7 @@
 
 | model=                     | Params | Model type          | Streaming | Languages                  | PyTorch            | ONNX               | Colab                                                                                                                                                                   |
 | -------------------------- | ------ | ------------------- | --------- | -------------------------- | ------------------ | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `'silero_vad'`             | 250K   | VAD                 | Yes       | 100+ | :heavy_check_mark: | :heavy_check_mark: | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/snakers4/silero-vad/blob/master/silero-vad.ipynb) |
+| `'silero_vad'`             | ~260K   | VAD                 | Yes       | 1600+ | :heavy_check_mark: | :heavy_check_mark: | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/snakers4/silero-vad/blob/master/silero-vad.ipynb) |
 
 ## Deprecated models
 

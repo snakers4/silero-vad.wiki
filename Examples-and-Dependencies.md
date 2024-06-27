@@ -57,7 +57,7 @@ model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
 
 
 <details>
-<summary>Speech timestapms from full audio</summary>
+<summary>Speech timestamps from full audio</summary>
 
 ```python
 wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)

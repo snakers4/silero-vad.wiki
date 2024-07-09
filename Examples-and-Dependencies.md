@@ -8,7 +8,7 @@
 We are keeping the colab examples up-to-date, but you can manually manage your dependencies:
 
 - `pytorch` >= 1.12.0
-- `torchaudio` >= 0.9.0 (used only for examples, IO and resampling, can be omitted in production)
+- `torchaudio` >= 0.12.0 (used only for examples, IO and resampling, can be omitted in production)
 
 The provided JIT-models can be run with other torch backends as well.
 
@@ -37,20 +37,31 @@ from pprint import pprint
 # download example
 torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en_example.wav')
 
+
+USE_PIP = True # download model using pip package or torch.hub
 USE_ONNX = False # change this to True if you want to test onnx model
 if USE_ONNX:
-    !pip install -q onnxruntime
-  
-model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
-                              model='silero_vad',
-                              force_reload=True,
-                              onnx=USE_ONNX)
+  !pip install -q onnxruntime
+if USE_PIP:
+  !pip install -q silero-vad
+  from silero_vad import (load_silero_vad,
+                          read_audio,
+                          get_speech_timestamps,
+                          save_audio,
+                          VADIterator,
+                          collect_chunks)
+  model = load_silero_vad(onnx=USE_ONNX)
+else:
+  model, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad',
+                                model='silero_vad',
+                                force_reload=True,
+                                onnx=USE_ONNX)
 
-(get_speech_timestamps,
- save_audio,
- read_audio,
- VADIterator,
- collect_chunks) = utils
+  (get_speech_timestamps,
+  save_audio,
+  read_audio,
+  VADIterator,
+  collect_chunks) = utils
 ```
 
 </details>

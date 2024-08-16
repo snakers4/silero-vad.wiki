@@ -93,8 +93,9 @@ Audio('only_speech.wav')
 
 ```python
 wav = read_audio('en_example.wav', sampling_rate=SAMPLING_RATE)
-# audio is being splitted into 31.25 ms long pieces
-# so output length equals ceil(input_length * 31.25 / SAMPLING_RATE)
+# chunk size is 32 ms, and each second of the audio contains 31.25 chunks
+# currently only chunks of size 512 are used for 16 kHz and 256 for 8 kHz
+# e.g. 512 / 16000 = 256 / 8000 = 0.032 s = 32.0 ms
 predicts = model.audio_forward(wav, sr=SAMPLING_RATE)
 ```
 </details>

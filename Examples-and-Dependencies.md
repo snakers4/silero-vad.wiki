@@ -5,12 +5,17 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/snakers4/silero-vad/blob/master/silero-vad.ipynb)
 
-We are keeping the colab examples up-to-date, but you can manually manage your dependencies:
+**Silero VAD uses torchaudio library for audio file I/O functionalities, which are torchaudio.info, torchaudio.load, and torchaudio.save, so a proper audio backend is required:**
+  
+  - Option №1 - [**FFmpeg**](https://www.ffmpeg.org/) backend. `conda install -c conda-forge 'ffmpeg<7'`
+  - Option №2 - [**sox_io**](https://pypi.org/project/sox/) backend. `apt-get install sox`, TorchAudio is tested on libsox 14.4.2.
+  - Option №3 - [**soundfile**](https://pypi.org/project/soundfile/) backend. `pip install soundfile`
 
-- `pytorch` >= 1.12.0
-- `torchaudio` >= 0.12.0 (used only for examples, IO and resampling, can be omitted in production)
+  **Additional dependencies:**
 
-The provided JIT-models can be run with other torch backends as well.
+  - **torch>=1.12.0**
+  - **torchaudio>=0.12.0** (for I/O functionalities only, can be omitted in production)
+  - **onnxruntime>=1.16.1** (for ONNX model usage)
 
 ### Examples
 

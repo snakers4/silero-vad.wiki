@@ -8,7 +8,8 @@
   System requirements to run python examples:
   - `python 3.8+`
   - 1G+ RAM
-  - not too outdated cpu
+  - [AVX/AVX2/AVX-512/AMX ISAs](https://en.wikipedia.org/wiki/Advanced_Vector_Extensions) compatible processor.
+  - If you are using the onnxruntime model, a full list of compatible configurations can be found [here](https://onnxruntime.ai/getting-started)
 
   Dependencies:
   - `torch>=1.12.0`

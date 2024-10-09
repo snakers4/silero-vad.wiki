@@ -1,5 +1,7 @@
 <summary>Real Time Example</summary><details>
 
-https://github.com/snakers4/silero-vad/raw/refs/heads/master/files/real_time_example.mp4
+
+
+<video src="https://user-images.githubusercontent.com/126239/151127893-5c98ba8d-c431-4a25-bb1f-e0b33645a2b6.mp4"></video>
 
 </details>

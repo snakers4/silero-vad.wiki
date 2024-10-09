@@ -1,5 +1,5 @@
 <summary>Real Time Example</summary>
 
-<video src="https://models.silero.ai/real_time_example.mp4"></video>
+https://github.com/snakers4/silero-vad/raw/refs/heads/master/files/real_time_example.mp4
 
 </details>

@@ -127,7 +127,10 @@ wav = read_audio(f'en_example.wav', sampling_rate=SAMPLING_RATE)
 
 window_size_samples = 512 if SAMPLING_RATE == 16000 else 256
 for i in range(0, len(wav), window_size_samples):
-    speech_dict = vad_iterator(wav[i: i+ window_size_samples], return_seconds=True)
+    chunk = wav[i: i+ window_size_samples]
+    if len(chunk) < window_size_samples:
+      break
+    speech_dict = vad_iterator(chunk, return_seconds=True)
     if speech_dict:
         print(speech_dict, end=' ')
 vad_iterator.reset_states() # reset model states after each audio

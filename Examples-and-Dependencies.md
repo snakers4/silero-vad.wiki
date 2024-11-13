@@ -58,7 +58,7 @@ USE_PIP = True # download model using pip package or torch.hub
 USE_ONNX = False # change this to True if you want to test onnx model
 # ONNX model supports opset_version 15 and 16 (default is 16). 
 # Pass argument opset_version to load_silero_vad (pip) or torch.hub.load (torchhub).
-# !!! ONNX model with opset_version=15 supports only 1600 sampling rate !!!
+# !!! ONNX model with opset_version=15 supports only 16000 sampling rate !!!
 if USE_ONNX:
   !pip install -q onnxruntime
 if USE_PIP:

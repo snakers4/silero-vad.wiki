@@ -57,7 +57,7 @@ torch.hub.download_url_to_file('https://models.silero.ai/vad_models/en.wav', 'en
 USE_PIP = True # download model using pip package or torch.hub
 USE_ONNX = False # change this to True if you want to test onnx model
 # ONNX model supports opset_version 15 and 16 (default is 16). 
-# Pass argument opset_version=15 explicitly to load_silero_vad (pip) or torch.hub.load (torchhub) to load 15 opset model.
+# Pass argument opset_version to load_silero_vad (pip) or torch.hub.load (torchhub).
 # !!! ONNX model with opset_version=15 supports only 1600 sampling rate !!!
 if USE_ONNX:
   !pip install -q onnxruntime

@@ -19,6 +19,7 @@
 | `v4.0`  | 2022-10-26 | Added v4 JIT and ONNX models. ONNX model now supports batching and both (16k and 8k) sampling rates |
 | `v4.0`  | 2023-04-27 | Deprecated the number and language detector models |
 | `v5.0`  | 2024-06-27 | Added v5 JIT and ONNX models |
+| `v6.0`  | 2025-08-25 | Added v6 JIT and ONNX models |
 
 ## Available models
 

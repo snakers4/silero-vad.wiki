@@ -92,7 +92,7 @@ Parameters: `16000 Hz` sampling rate.
 WebRTC VAD algorithm is extremely fast and pretty good at separating noise from silence, but pretty poor at separating speech from noise.
 
 Unnamed commercial VAD is good overall, but we were able to surpass it in quality (2024).
-![image](https://github.com/user-attachments/assets/46f9a959-6bff-4ab1-ae0a-0c3c84bfe9bd)
+![image](https://github.com/user-attachments/assets/f2940867-0a51-4bdb-8c14-1129d3c44e64)
 
 ### Silero VAD Vs Old Silero VAD
 

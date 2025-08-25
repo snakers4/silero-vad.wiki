@@ -100,4 +100,4 @@ Parameters: `16000 Hz` sampling rate.
 
 As you can see, there was a huge jump in the model's quality.
 
-![image](https://github.com/snakers4/silero-vad/assets/36505480/c610862a-58f3-4c5b-b148-e7c02573b634)
+<img width="1098" height="737" alt="image" src="https://github.com/user-attachments/assets/1fb439c6-415c-420a-a81c-025dc8927273" />

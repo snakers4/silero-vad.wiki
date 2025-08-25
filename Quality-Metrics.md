@@ -100,4 +100,4 @@ Parameters: `16000 Hz` sampling rate.
 
 As you can see, there was a huge jump in the model's quality.
 
-<img width="1098" height="737" alt="image" src="https://github.com/user-attachments/assets/1fb439c6-415c-420a-a81c-025dc8927273" />
+![image](https://github.com/user-attachments/assets/c485da29-5814-409d-9a94-e5b0f582da17)

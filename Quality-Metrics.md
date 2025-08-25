@@ -71,6 +71,8 @@
 | Silero v3 |   0.73 |    **0.92** |    0.85 |           0.61 |             0.91 |            0.89 |0.94 |                    0.84 |
 | Unnamed commercial VAD    |  0.84 |        0.80 |    0.84 |           0.75 |             0.90 |            0.92 |0.89 |                    0.87 |
 | Silero v5 |**0.91** |    **0.92** | **0.86**|       **0.85** |         **0.93** |            0.92 |**0.95** |                **0.91** |
+| TenVad    |0.83     |    0.9      | 0.85    |       0.75     |         0.9      |            0.83 |0.94 |                0.87 |
+| Silero v6 |**0.91** |    **0.92** | **0.86**|       **0.85** |         **0.93** |            0.92 |**0.95** |                **0.91** |
 
 **Noise datasests - entire audio accuracy**
 | Model               | ESC-50 | Private noise |
@@ -79,7 +81,9 @@
 | Silero v4              |   0.51 |          0.24 |
 | Silero v3              |   0.51 |          0.06 |
 | Unnamed commercial VAD |   0.53 |          0.18 |
-| Silero v5              |   **0.61** |          **0.44** |
+| Silero v5              |   0.61 |          0.44 |
+| TenVad              |   0.85 |          **0.96** |
+| Silero v5              |   0.98 |          **0.96** |
 
 ### Silero VAD vs Other Available Solutions
 

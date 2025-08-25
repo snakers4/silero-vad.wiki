@@ -83,7 +83,7 @@
 | Unnamed commercial VAD |   0.53 |          0.18 |
 | Silero v5              |   0.61 |          0.44 |
 | TenVad              |   0.85 |          **0.96** |
-| Silero v5              |   0.98 |          **0.96** |
+| Silero v5              |   **0.98** |          **0.96** |
 
 ### Silero VAD vs Other Available Solutions
 

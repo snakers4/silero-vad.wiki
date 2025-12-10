@@ -20,6 +20,7 @@
 | `v4.0`  | 2023-04-27 | Deprecated the number and language detector models |
 | `v5.0`  | 2024-06-27 | Added v5 JIT and ONNX models |
 | `v6.0`  | 2025-08-25 | Added v6 JIT and ONNX models |
+| `v6.2`  | 2025-12-10 | Added ifless ONNX and tinygrad 16k models |
 
 ## Available models
 

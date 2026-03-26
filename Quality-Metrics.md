@@ -88,8 +88,8 @@
 | Silero v5              |   0.61 |          0.44 |
 | TenVad              |   0.42 |          0.47 |
 | FireRed Streaming VAD              |   0.39 |          0.49 |
-| FireRed VAD              |   0.6 |          **0.67** |
-| Silero v6              |   **0.65** |         0.53 |
+| FireRed VAD              |   0.6 |          0.67 |
+| Silero v6              |   **0.87** |         **0.71** |
 
 ### Silero VAD vs Other Available Solutions
 

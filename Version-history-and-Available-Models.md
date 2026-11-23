@@ -21,6 +21,7 @@
 | `v5.0`  | 2024-06-27 | Added v5 JIT and ONNX models |
 | `v6.0`  | 2025-08-25 | Added v6 JIT and ONNX models |
 | `v6.2`  | 2025-12-10 | Added ifless ONNX and tinygrad 16k models |
+| `v6.3`  | 2026-11-23 | More stable models. Removed `silero_vad_half.onnx`, `silero_vad_op18_ifless.onnx` and `silero_vad_openvino_16k.onnx` |
 
 ## Available models
 
